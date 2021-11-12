@@ -6,10 +6,10 @@ subject to change as `rep_lang` develops!
 
 ## key concepts
 
-`rep_lang` parses programs (text / strings of characters) into an https://en.wikipedia.org/wiki/Abstract_syntax_tree[Abstract Syntax Tree] (AST).
+`rep_lang` parses programs (text / strings of characters) into an [Abstract Syntax Tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree) (AST).
 internally, this is referred to as `Expr`, short for expression.
 
-`Expr` s can be interpreted to `Value` s.
+`Expr`s can be interpreted to `Value`s.
 
 an example here would be that the string `(+ 1 2)` parses to an `Expr` of "the addition operator applied to the literal 1 and the literal 2".
 that `Expr` can the be interpreted to the `Value` of `3`.
@@ -21,7 +21,7 @@ however, `Expr` and `Value` are relatively "public" and there values may be stor
 
 note:
 unfortunately, I can't give a full specification of the concrete syntax and then generate the parser from that, for various reasons.
-so what is written here is subject to diverge from the https://github.com/sacredcapital/rep_lang/blob/main/rep_lang_concrete_syntax/src/parse.rs[implementation of the parser].
+so what is written here is subject to diverge from the [implementation of the parser](https://github.com/sacredcapital/rep_lang/blob/main/rep_lang_concrete_syntax/src/parse.rs).
 this is current as of 2021-11-12.
 
 ### grammar
@@ -61,9 +61,9 @@ bool ::= true
 
 ### how to read this grammar
 
-looking at `e` above, we see (on the right side of the `=` and below it) a number of variants.
+looking at `e` above, we see (on the right side of the `::=` and below it) a number of variants.
 
-some of those variants contain `e` s, which implies that we choose variants of `e` and fill them in there, ad infinitum.
+some of those variants contain `e`s, which implies that we choose variants of `e` and fill them in there, ad infinitum.
 
 with `primop`, by contrast, we see no such recursive occurrences - only a finite number of "flat" variants.
 
