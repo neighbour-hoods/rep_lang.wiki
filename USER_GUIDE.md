@@ -32,6 +32,7 @@ e ::= (lam [x ...] e)      ;; lambda, with 1+ arguments
     | (if e e e)           ;; if (first `e` must have type Bool, and the second
                            ;;     & third must have the same type)
     | (e e ...)            ;; application expression
+    | (fix e)              ;; fixpoint operator on `e`
     | var                  ;; variable reference
     | prim
     | lit
